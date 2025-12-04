@@ -1,0 +1,33 @@
+/* src/components/FormField.css */
+
+.form-field {
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.form-label {
+  display: block;
+  /* ADJUSTMENT: Reducing boldness and changing to a dark slate color */
+  margin-bottom: 0.75rem !important; 
+  font-size: 1.1rem !important; 
+  font-weight: 700 !important; /* Reduced from 800 to 700 (still bold) */
+  /* Lighter black / Dark Slate Gray */
+  color: #1e293b !important; 
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+  background-color: #fff;
+}

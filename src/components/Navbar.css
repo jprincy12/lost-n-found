@@ -1,0 +1,281 @@
+/* src/components/Navbar.css */
+
+:root {
+  /* UPDATED: A more "interesting" background with a central cyan glow effect */
+  --nav-bg-gradient: linear-gradient(
+    90deg, 
+    rgba(15, 23, 42, 0.95) 0%, 
+    rgba(30, 58, 138, 0.25) 50%, /* Subtle Blue/Cyan beam in the center */
+    rgba(15, 23, 42, 0.95) 100%
+  );
+  
+  --nav-mobile-bg: #0b1120;               /* Solid Deep Navy for Mobile */
+  --nav-border: #38bdf8;                  /* Bright Electric Cyan Border */
+  --nav-text: #f8fafc;                    /* Bright White Text */
+  --nav-text-muted: #cbd5e1;              /* Clear Light Grey */
+  --nav-accent: #38bdf8;                  /* Cyan Accent */
+  --nav-accent-glow: rgba(56, 189, 248, 0.6);
+  --nav-btn-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+}
+
+.navbar {
+  background: var(--nav-bg-gradient);
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  
+  /* Interesting Color Feature: Stronger Glowing Bottom Border */
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 4px 30px rgba(56, 189, 248, 0.2); /* Enhanced glow shadow */
+  
+  /* UPDATED: Changed to fixed to prevent movement during scrolling */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  width: 100%;
+  
+  /* Glassmorphism Effect */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 24px;
+  height: 100%;
+}
+
+/* --- LOGO SECTION --- */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.navbar-logo-img {
+  height: 65px; /* Adjusted to fit cleanly inside 80px navbar */
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.3));
+}
+
+.navbar-logo-img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8));
+}
+
+/* --- DESKTOP MENU --- */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+}
+
+.nav-link {
+  color: var(--nav-text-muted);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  height: 100%;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--nav-accent);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--nav-accent);
+}
+
+.nav-link:hover {
+  color: var(--nav-accent);
+  text-shadow: 0 0 12px var(--nav-accent-glow);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.nav-auth {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-left: 20px;
+}
+
+/* Login Button */
+.nav-btn-login {
+  color: var(--nav-accent);
+  padding: 10px 24px;
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  background-color: rgba(56, 189, 248, 0.05);
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.nav-btn-login:hover {
+  border-color: var(--nav-accent);
+  background-color: rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+  transform: translateY(-2px);
+  color: #fff;
+  text-shadow: 0 0 5px var(--nav-accent);
+}
+
+/* Sign Up Button */
+.nav-btn-signup {
+  background: var(--nav-btn-gradient);
+  color: #ffffff;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.nav-btn-signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(37, 99, 235, 0.6), inset 0 0 0 2px rgba(255,255,255,0.3);
+}
+
+/* Hamburger Icon (Hidden on Desktop) */
+.menu-icon {
+  display: none;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media screen and (max-width: 960px) {
+  .menu-icon {
+    display: block;
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: var(--nav-text);
+  }
+
+  .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: var(--nav-text);
+    border-radius: 3px;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+  }
+
+  .bar.active:nth-child(2) { opacity: 0; }
+  .bar.active:nth-child(1) { transform: translateY(8px) rotate(45deg); background-color: var(--nav-accent); box-shadow: 0 0 10px var(--nav-accent); }
+  .bar.active:nth-child(3) { transform: translateY(-8px) rotate(-45deg); background-color: var(--nav-accent); box-shadow: 0 0 10px var(--nav-accent); }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - 80px); 
+    position: absolute;
+    top: 80px; 
+    left: -100%; 
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+    background-color: var(--nav-mobile-bg); /* Dark background */
+    border-top: 1px solid var(--nav-border);
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    backdrop-filter: none; /* Often buggy on mobile animation, handled by solid color */
+  }
+
+  .nav-menu.active {
+    left: 0; 
+    opacity: 1;
+    z-index: 998;
+  }
+
+  .nav-links-list {
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+  }
+
+  .nav-item {
+    text-align: center;
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.1rem;
+    color: var(--nav-text-muted);
+    background-color: rgba(30, 41, 59, 0.5);
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.1);
+  }
+  
+  .nav-link:hover {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: var(--nav-accent);
+    border-color: var(--nav-accent);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+  }
+  
+  .nav-link::after { display: none; }
+
+  .nav-auth {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 30px;
+    margin-left: 0;
+    gap: 15px;
+  }
+
+  .nav-btn-login, 
+  .nav-btn-signup {
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    font-size: 1.1rem;
+    display: block;
+    margin: 0 auto;
+  }
+}
